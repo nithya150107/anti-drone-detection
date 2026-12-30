@@ -1,0 +1,14 @@
+{
+  "_comment": "EXAMPLE descriptor only — copy to public/models/audio/audio-model.json together with a matching ONNX file. The numbers in 'evaluation' are intentionally absent: only train_audio_classifier.py should write measured values.",
+  "modelFile": "drone_audio.onnx",
+  "version": "YYYY-MM-DD",
+  "description": "Acoustic drone classifier (log-mel CNN)",
+  "trainedOn": "<manifest name>",
+  "inputType": "log_mel",
+  "inputShape": [1, 1, 96, 64],
+  "labels": ["background", "speech", "wind", "rain", "vehicle", "aircraft", "machinery", "bird", "drone"],
+  "droneLabels": ["drone"],
+  "outputActivation": "softmax",
+  "normalization": { "mean": 0.0, "std": 1.0 },
+  "frontEnd": { "sampleRate": 16000, "windowSamples": 400, "hopSamples": 160, "fftSize": 512, "melBins": 64, "melMinHz": 125, "melMaxHz": 7500, "logOffset": 0.001, "patchFrames": 96 }
+}

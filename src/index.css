@@ -1,0 +1,441 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --hud-accent: #0284c7;
+  --hud-accent-rgb: 2, 132, 199;
+  --hud-glow: rgba(2, 132, 199, 0.3);
+  --hud-border: rgba(2, 132, 199, 0.4);
+  --hud-bg-tint: rgba(2, 132, 199, 0.08);
+}
+
+/* HUD Color Accents (Dark Mode Defaults) */
+.hud-theme-cyan {
+  --hud-accent: #06b6d4;
+  --hud-accent-rgb: 6, 182, 212;
+  --hud-glow: rgba(6, 182, 212, 0.35);
+  --hud-border: rgba(6, 182, 212, 0.4);
+  --hud-bg-tint: rgba(6, 182, 212, 0.08);
+}
+
+.hud-theme-emerald {
+  --hud-accent: #10b981;
+  --hud-accent-rgb: 16, 185, 129;
+  --hud-glow: rgba(16, 185, 129, 0.35);
+  --hud-border: rgba(16, 185, 129, 0.4);
+  --hud-bg-tint: rgba(16, 185, 129, 0.08);
+}
+
+.hud-theme-amber {
+  --hud-accent: #f59e0b;
+  --hud-accent-rgb: 245, 158, 11;
+  --hud-glow: rgba(245, 158, 11, 0.35);
+  --hud-border: rgba(245, 158, 11, 0.4);
+  --hud-bg-tint: rgba(245, 158, 11, 0.08);
+}
+
+.hud-theme-crimson {
+  --hud-accent: #ef4444;
+  --hud-accent-rgb: 239, 68, 68;
+  --hud-glow: rgba(239, 68, 68, 0.45);
+  --hud-border: rgba(239, 68, 68, 0.4);
+  --hud-bg-tint: rgba(239, 68, 68, 0.08);
+}
+
+/* HUD Color Accents in Light Theme (High Contrast on White) */
+.theme-light.hud-theme-cyan,
+.theme-light .hud-theme-cyan,
+[data-theme-mode="light"] .hud-theme-cyan {
+  --hud-accent: #0284c7;
+  --hud-accent-rgb: 2, 132, 199;
+  --hud-glow: rgba(2, 132, 199, 0.25);
+  --hud-border: rgba(2, 132, 199, 0.5);
+  --hud-bg-tint: rgba(2, 132, 199, 0.08);
+}
+
+.theme-light.hud-theme-emerald,
+.theme-light .hud-theme-emerald,
+[data-theme-mode="light"] .hud-theme-emerald {
+  --hud-accent: #059669;
+  --hud-accent-rgb: 5, 150, 105;
+  --hud-glow: rgba(5, 150, 105, 0.25);
+  --hud-border: rgba(5, 150, 105, 0.5);
+  --hud-bg-tint: rgba(5, 150, 105, 0.08);
+}
+
+.theme-light.hud-theme-amber,
+.theme-light .hud-theme-amber,
+[data-theme-mode="light"] .hud-theme-amber {
+  --hud-accent: #d97706;
+  --hud-accent-rgb: 217, 119, 6;
+  --hud-glow: rgba(217, 119, 6, 0.25);
+  --hud-border: rgba(217, 119, 6, 0.5);
+  --hud-bg-tint: rgba(217, 119, 6, 0.08);
+}
+
+.theme-light.hud-theme-crimson,
+.theme-light .hud-theme-crimson,
+[data-theme-mode="light"] .hud-theme-crimson {
+  --hud-accent: #dc2626;
+  --hud-accent-rgb: 220, 38, 38;
+  --hud-glow: rgba(220, 38, 38, 0.25);
+  --hud-border: rgba(220, 38, 38, 0.5);
+  --hud-bg-tint: rgba(220, 38, 38, 0.08);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Light Mode Global Base */
+.theme-light body,
+body.theme-light,
+[data-theme-mode="light"] {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Dark Mode Global Base */
+.theme-dark body,
+body.theme-dark,
+[data-theme-mode="dark"] {
+  background-color: #060a14;
+  color: #f1f5f9;
+}
+
+/* Custom Tactical Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #090e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hud-accent);
+}
+
+.theme-light ::-webkit-scrollbar-track,
+[data-theme-mode="light"] ::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+.theme-light ::-webkit-scrollbar-thumb,
+[data-theme-mode="light"] ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border: 1px solid #94a3b8;
+}
+
+/* Spacious, Deep Glassmorphic Tactical Card (Dark Mode Default) */
+.tactical-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(14, 22, 38, 0.8) 0%, rgba(9, 14, 27, 0.9) 100%);
+  border: 1px solid rgba(30, 41, 59, 0.85);
+  border-radius: 1rem;
+  box-shadow: 
+    0 16px 36px -8px rgba(0, 0, 0, 0.65), 
+    0 4px 12px -2px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tactical-card:hover {
+  border-color: rgba(var(--hud-accent-rgb), 0.35);
+  box-shadow: 
+    0 20px 42px -10px rgba(0, 0, 0, 0.75), 
+    0 0 20px -4px var(--hud-glow),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Tactical Card (Light Theme) */
+.theme-light .tactical-card,
+[data-theme-mode="light"] .tactical-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow: 
+    0 10px 30px -4px rgba(15, 23, 42, 0.07), 
+    0 4px 10px -2px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 0 #ffffff;
+}
+
+.theme-light .tactical-card:hover,
+[data-theme-mode="light"] .tactical-card:hover {
+  border-color: rgba(var(--hud-accent-rgb), 0.6);
+  box-shadow: 
+    0 16px 36px -6px rgba(15, 23, 42, 0.12), 
+    0 0 18px -4px var(--hud-glow),
+    inset 0 1px 0 0 #ffffff;
+}
+
+/* Tactical Corner Brackets (Aerospace HUD Motif) */
+.tactical-bracket {
+  position: relative;
+}
+.tactical-bracket::before,
+.tactical-bracket::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: rgba(var(--hud-accent-rgb), 0.6);
+  transition: border-color 0.2s ease;
+}
+.tactical-bracket::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.tactical-bracket::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+.theme-light .tactical-bracket::before,
+.theme-light .tactical-bracket::after,
+[data-theme-mode="light"] .tactical-bracket::before,
+[data-theme-mode="light"] .tactical-bracket::after {
+  border-color: rgba(var(--hud-accent-rgb), 0.85);
+}
+
+/* Specific Card Themes */
+.tactical-card-emerald {
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 16px 36px -8px rgba(16, 185, 129, 0.15), inset 0 1px 0 0 rgba(16, 185, 129, 0.2);
+}
+.tactical-card-danger {
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow: 0 16px 36px -8px rgba(239, 68, 68, 0.2), inset 0 1px 0 0 rgba(239, 68, 68, 0.25);
+}
+.tactical-card-amber {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 16px 36px -8px rgba(245, 158, 11, 0.15), inset 0 1px 0 0 rgba(245, 158, 11, 0.2);
+}
+
+.theme-light .tactical-card-emerald,
+[data-theme-mode="light"] .tactical-card-emerald {
+  border-color: rgba(16, 185, 129, 0.6);
+  box-shadow: 0 10px 25px -4px rgba(16, 185, 129, 0.12), inset 0 1px 0 0 #ffffff;
+}
+.theme-light .tactical-card-danger,
+[data-theme-mode="light"] .tactical-card-danger {
+  border-color: rgba(239, 68, 68, 0.6);
+  box-shadow: 0 10px 25px -4px rgba(239, 68, 68, 0.12), inset 0 1px 0 0 #ffffff;
+}
+.theme-light .tactical-card-amber,
+[data-theme-mode="light"] .tactical-card-amber {
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 10px 25px -4px rgba(245, 158, 11, 0.12), inset 0 1px 0 0 #ffffff;
+}
+
+/* Subtle military grid pattern with ample breathing room */
+.grid-tactical {
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.theme-light .grid-tactical,
+[data-theme-mode="light"] .grid-tactical {
+  background-image: 
+    linear-gradient(to right, rgba(14, 116, 144, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 116, 144, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Clean reticle & canvas styling */
+.scanline-clean {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.875rem;
+}
+
+/* Tactical Heading Accent */
+.tactical-title {
+  font-family: 'Chakra Petch', 'Rajdhani', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Glowing text & box utilities */
+.glow-text-cyan {
+  text-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+}
+.glow-text-emerald {
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+}
+.glow-text-red {
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+.glow-emerald {
+  box-shadow: 0 0 24px -4px rgba(16, 185, 129, 0.4);
+}
+.glow-crimson {
+  box-shadow: 0 0 24px -4px rgba(239, 68, 68, 0.45);
+}
+.glow-cyan {
+  box-shadow: 0 0 24px -4px rgba(6, 182, 212, 0.4);
+}
+.glow-amber {
+  box-shadow: 0 0 24px -4px rgba(245, 158, 11, 0.4);
+}
+
+/* ========================================================================= */
+/* LIGHT THEME COMPREHENSIVE ADAPTATIONS                                     */
+/* ========================================================================= */
+
+.theme-light header,
+[data-theme-mode="light"] header {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06) !important;
+}
+
+.theme-light nav,
+[data-theme-mode="light"] nav {
+  background-color: rgba(248, 250, 252, 0.96) !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Inner telemetry panels & nested boxes in Light Mode */
+.theme-light .bg-slate-950,
+.theme-light .bg-slate-950\/98,
+.theme-light .bg-slate-950\/90,
+.theme-light .bg-slate-950\/80,
+.theme-light .bg-slate-950\/70,
+.theme-light .bg-slate-950\/60,
+.theme-light .bg-slate-950\/40,
+[data-theme-mode="light"] .bg-slate-950,
+[data-theme-mode="light"] .bg-slate-950\/98,
+[data-theme-mode="light"] .bg-slate-950\/90,
+[data-theme-mode="light"] .bg-slate-950\/80,
+[data-theme-mode="light"] .bg-slate-950\/70,
+[data-theme-mode="light"] .bg-slate-950\/60,
+[data-theme-mode="light"] .bg-slate-950\/40 {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.theme-light .bg-slate-900,
+.theme-light .bg-slate-900\/95,
+.theme-light .bg-slate-900\/90,
+.theme-light .bg-slate-900\/80,
+.theme-light .bg-slate-900\/70,
+.theme-light .bg-slate-900\/60,
+.theme-light .bg-slate-900\/50,
+.theme-light .bg-slate-900\/40,
+[data-theme-mode="light"] .bg-slate-900,
+[data-theme-mode="light"] .bg-slate-900\/95,
+[data-theme-mode="light"] .bg-slate-900\/90,
+[data-theme-mode="light"] .bg-slate-900\/80,
+[data-theme-mode="light"] .bg-slate-900\/70,
+[data-theme-mode="light"] .bg-slate-900\/60,
+[data-theme-mode="light"] .bg-slate-900\/50,
+[data-theme-mode="light"] .bg-slate-900\/40 {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+.theme-light .bg-slate-850,
+.theme-light .bg-slate-800,
+.theme-light .bg-slate-800\/90,
+.theme-light .bg-slate-800\/80,
+[data-theme-mode="light"] .bg-slate-850,
+[data-theme-mode="light"] .bg-slate-800,
+[data-theme-mode="light"] .bg-slate-800\/90,
+[data-theme-mode="light"] .bg-slate-800\/80 {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Light mode border tone adjustments */
+.theme-light .border-slate-800,
+.theme-light .border-slate-800\/90,
+.theme-light .border-slate-800\/80,
+.theme-light .border-slate-800\/60,
+.theme-light .border-slate-800\/50,
+.theme-light .border-slate-850,
+.theme-light .border-slate-855,
+.theme-light .border-slate-700,
+.theme-light .border-slate-700\/80,
+[data-theme-mode="light"] .border-slate-800,
+[data-theme-mode="light"] .border-slate-800\/90,
+[data-theme-mode="light"] .border-slate-800\/80,
+[data-theme-mode="light"] .border-slate-800\/60,
+[data-theme-mode="light"] .border-slate-800\/50,
+[data-theme-mode="light"] .border-slate-850,
+[data-theme-mode="light"] .border-slate-855,
+[data-theme-mode="light"] .border-slate-700,
+[data-theme-mode="light"] .border-slate-700\/80 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Text adjustments for Light Mode */
+.theme-light .text-slate-100,
+[data-theme-mode="light"] .text-slate-100 {
+  color: #0f172a !important;
+}
+
+.theme-light .text-slate-200,
+[data-theme-mode="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+.theme-light .text-slate-300,
+[data-theme-mode="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+.theme-light .text-slate-400,
+[data-theme-mode="light"] .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Headings in Light Mode */
+.theme-light h1, .theme-light h2, .theme-light h3, .theme-light h4, .theme-light h5,
+[data-theme-mode="light"] h1, [data-theme-mode="light"] h2, [data-theme-mode="light"] h3, [data-theme-mode="light"] h4, [data-theme-mode="light"] h5 {
+  color: #0f172a !important;
+}
+
+/* Ensure Camera Canvas and Black Viewports retain deep tactical contrast */
+.theme-light .bg-black,
+[data-theme-mode="light"] .bg-black {
+  background-color: #000000 !important;
+}
+
+/* Text glow adjustments in light theme */
+.theme-light .glow-text-cyan,
+[data-theme-mode="light"] .glow-text-cyan {
+  text-shadow: none;
+  color: #0284c7 !important;
+}
+.theme-light .glow-text-emerald,
+[data-theme-mode="light"] .glow-text-emerald {
+  text-shadow: none;
+  color: #059669 !important;
+}
+.theme-light .glow-text-red,
+[data-theme-mode="light"] .glow-text-red {
+  text-shadow: none;
+  color: #dc2626 !important;
+}

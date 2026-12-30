@@ -1,0 +1,8 @@
+# Only needed to TRAIN/EVALUATE models (the dashboard itself needs none of this).
+numpy>=1.26
+scipy>=1.11
+onnxruntime>=1.18
+pillow>=10
+torch>=2.2          # train_audio_classifier.py only
+onnx>=1.16          # train_audio_classifier.py only (ONNX export)
+ultralytics>=8.2    # convert_drone_model.py / retraining the camera model only
